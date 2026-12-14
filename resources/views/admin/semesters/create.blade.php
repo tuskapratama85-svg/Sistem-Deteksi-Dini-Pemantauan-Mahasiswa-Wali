@@ -10,7 +10,7 @@
 @endsection
 
 @section('content')
-<div class="max-w-xl rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
+<div class="max-w-xl card card-body">
     <form method="POST" action="{{ route('admin.semesters.store') }}" class="space-y-4">
         @csrf
         <x-form-input name="code" label="Kode Semester" required placeholder="Contoh: 20262" />
@@ -24,8 +24,8 @@
             <span>Langsung jadikan semester aktif</span>
         </label>
         <div class="flex justify-end gap-2 pt-2">
-            <a href="{{ route('admin.semesters.index') }}" class="rounded-lg border border-slate-300 px-4 py-2 text-xs font-semibold text-slate-700">Batal</a>
-            <button type="submit" class="rounded-lg bg-indigo-700 px-5 py-2 text-xs font-semibold text-white">Simpan</button>
+            <a href="{{ route('admin.semesters.index') }}" class="btn btn-outline">Batal</a>
+            <button type="submit" class="btn btn-primary">Simpan</button>
         </div>
     </form>
 </div>

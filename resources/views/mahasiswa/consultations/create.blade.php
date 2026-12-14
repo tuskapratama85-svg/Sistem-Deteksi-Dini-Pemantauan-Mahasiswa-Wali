@@ -11,7 +11,7 @@
 @endsection
 
 @section('content')
-<div class="max-w-xl rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
+<div class="max-w-xl card card-body">
     <form method="POST" action="{{ route('mahasiswa.consultations.store') }}" class="space-y-4">
         @csrf
         <div class="grid gap-4 sm:grid-cols-2">
@@ -24,8 +24,8 @@
             <textarea name="description" rows="4" required class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm" placeholder="Jelaskan kendala akademik yang ingin Anda konsultasikan...">{{ old('description') }}</textarea>
         </div>
         <div class="flex justify-end gap-2 pt-2">
-            <a href="{{ route('mahasiswa.consultations.index') }}" class="rounded-lg border border-slate-300 px-4 py-2 text-xs font-semibold text-slate-700">Batal</a>
-            <button type="submit" class="rounded-lg bg-indigo-700 px-5 py-2 text-xs font-semibold text-white">Kirim Pengajuan</button>
+            <a href="{{ route('mahasiswa.consultations.index') }}" class="btn btn-outline">Batal</a>
+            <button type="submit" class="btn btn-primary">Kirim Pengajuan</button>
         </div>
     </form>
 </div>

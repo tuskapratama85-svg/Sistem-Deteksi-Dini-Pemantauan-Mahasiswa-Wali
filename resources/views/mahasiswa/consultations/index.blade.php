@@ -8,7 +8,7 @@
         <p class="text-sm text-slate-500">Dosen Wali Anda: <strong>{{ $advisorship?->advisor?->name ?? 'Belum diplotting' }}</strong></p>
     </div>
     @if ($advisorship)
-        <a href="{{ route('mahasiswa.consultations.create') }}" class="rounded-lg bg-indigo-700 px-4 py-2 text-xs font-semibold text-white hover:bg-indigo-800">+ Ajukan Konsultasi</a>
+        <a href="{{ route('mahasiswa.consultations.create') }}" class="btn btn-primary">+ Ajukan Konsultasi</a>
     @endif
 @endsection
 

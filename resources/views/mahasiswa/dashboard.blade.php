@@ -4,108 +4,109 @@
 
 @section('header')
     <div>
-        <h1 class="text-xl font-bold text-slate-900">Dasbor Evaluasi Mandiri</h1>
-        <p class="text-sm text-slate-500">
-            Pantau kehadiran dan nilai berkala Anda — Dosen Wali: <strong>{{ $advisorship?->advisor?->name ?? 'Belum diplotting' }}</strong>
+        <h1 class="font-display text-xl font-semibold text-ink-900">Dasbor Evaluasi Mandiri</h1>
+        <p class="text-sm text-ink-600">
+            Pantau kehadiran dan nilai berkala Anda — Dosen Wali: <strong class="font-semibold text-ink-800">{{ $advisorship?->advisor?->name ?? 'Belum diplotting' }}</strong>
         </p>
     </div>
     <div class="flex flex-wrap gap-2">
-        <a href="{{ route('mahasiswa.consultations.create') }}" class="rounded-lg bg-indigo-700 px-3.5 py-2 text-xs font-semibold text-white hover:bg-indigo-800">+ Ajukan Konsultasi</a>
-        <a href="{{ route('mahasiswa.reports.pdf') }}" class="rounded-lg border border-slate-300 bg-white px-3.5 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50">Unduh Rekap PDF</a>
+        <a href="{{ route('mahasiswa.consultations.create') }}" class="btn btn-primary">+ Ajukan Konsultasi</a>
+        <a href="{{ route('mahasiswa.reports.pdf') }}" class="btn btn-outline">Unduh Rekap PDF</a>
     </div>
 @endsection
 
 @section('content')
     {{-- Early Warning Banner --}}
     @if ($riskAssessment && in_array($riskAssessment->risk_level, ['perlu_perhatian', 'kritis'], true))
-        <div class="rounded-2xl border {{ $riskAssessment->risk_level === 'kritis' ? 'border-rose-300 bg-rose-50' : 'border-amber-300 bg-amber-50' }} p-5 space-y-3">
-            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
-                <div class="flex items-center gap-2.5">
-                    <x-risk-badge :level="$riskAssessment->risk_level" />
-                    <h2 class="text-sm font-bold {{ $riskAssessment->risk_level === 'kritis' ? 'text-rose-900' : 'text-amber-900' }}">
-                        Peringatan Dini Performa Akademik
-                    </h2>
+        <div class="card overflow-hidden {{ $riskAssessment->risk_level === 'kritis' ? 'border-seal-600/30' : 'border-ochre-600/30' }}">
+            <div class="flex flex-col gap-3 border-b border-slate-200 {{ $riskAssessment->risk_level === 'kritis' ? 'bg-seal-50/60' : 'bg-ochre-50/60' }} px-5 py-4 sm:flex-row sm:items-center sm:justify-between">
+                <div class="flex items-center gap-3">
+                    <div class="stamp {{ $riskAssessment->risk_level === 'kritis' ? 'stamp--kritis' : 'stamp--perlu_perhatian' }}">{{ $riskAssessment->risk_level === 'kritis' ? 'Kritis' : 'Perlu Perhatian' }}</div>
+                    <h2 class="font-display text-sm font-semibold text-ink-900">Peringatan Dini Performa Akademik</h2>
                 </div>
-                <a href="{{ route('mahasiswa.consultations.create') }}" class="rounded-lg bg-indigo-700 px-3.5 py-1.5 text-xs font-semibold text-white hover:bg-indigo-800">
-                    Jadwalkan Konsultasi Sekarang
-                </a>
+                <a href="{{ route('mahasiswa.consultations.create') }}" class="btn btn-primary btn-sm">Jadwalkan Konsultasi</a>
             </div>
 
-            @foreach ($warnings->where('is_read_by_student', false) as $w)
-                <div class="rounded-xl border border-white bg-white/90 p-3.5 flex items-start justify-between gap-3">
-                    <p class="text-xs text-slate-700">{{ $w->message }}</p>
-                    <form method="POST" action="{{ route('mahasiswa.warnings.read', $w) }}">
-                        @csrf
-                        @method('PATCH')
-                        <button type="submit" class="shrink-0 rounded-md bg-slate-100 px-2.5 py-1 text-[11px] font-semibold text-slate-700 hover:bg-slate-200">
-                            Tandai Sudah Dibaca
-                        </button>
-                    </form>
-                </div>
-            @endforeach
+            <div class="space-y-2 p-4">
+                @foreach ($warnings->where('is_read_by_student', false) as $w)
+                    <div class="flex items-start justify-between gap-3 rounded-md border border-slate-200 bg-paper-50 p-3.5">
+                        <p class="text-xs text-ink-700">{{ $w->message }}</p>
+                        <form method="POST" action="{{ route('mahasiswa.warnings.read', $w) }}">
+                            @csrf
+                            @method('PATCH')
+                            <button type="submit" class="shrink-0 rounded-[3px] border border-slate-300 bg-paper-100 px-2.5 py-1 text-[10.5px] font-semibold uppercase tracking-[0.08em] text-ink-700 hover:bg-paper-200">
+                                Tandai Dibaca
+                            </button>
+                        </form>
+                    </div>
+                @endforeach
+            </div>
         </div>
     @endif
 
-    {{-- Summary Cards --}}
+    {{-- Summary --}}
     <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        <div class="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
-            <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">Status Akademik</p>
-            <div class="mt-2">
-                <x-risk-badge :level="$riskAssessment?->risk_level ?? 'aman'" />
+        <div class="card card-body">
+            <p class="metric-label">Status Akademik</p>
+            <div class="mt-3">
+                @php $lvl = $riskAssessment?->risk_level ?? 'aman'; @endphp
+                <div class="stamp {{ $lvl === 'kritis' ? 'stamp--kritis' : ($lvl === 'perlu_perhatian' ? 'stamp--perlu_perhatian' : 'stamp--aman') }} stamp-lg">
+                    {{ $lvl === 'kritis' ? 'Kritis' : ($lvl === 'perlu_perhatian' ? 'Perlu Perhatian' : 'Aman') }}
+                </div>
             </div>
-            <p class="mt-2 text-xs text-slate-500">Skor Risiko: <strong>{{ number_format((float) ($riskAssessment?->risk_score ?? 0), 1) }}</strong> / 100</p>
+            <p class="mt-3 text-xs text-ink-500">Skor Risiko: <strong class="tabular text-ink-800">{{ number_format((float) ($riskAssessment?->risk_score ?? 0), 1) }}</strong> / 100</p>
         </div>
-        <x-stat-card title="Kehadiran Total" :value="number_format((float) ($riskAssessment?->attendance_rate ?? 100), 1) . '%'" subtitle="Target aman >= {{ (int)($threshold->min_attendance_safe ?? 80) }}%" color="indigo" />
-        <x-stat-card title="Rata-rata Nilai" :value="number_format((float) ($riskAssessment?->average_score ?? 100), 1)" subtitle="Target aman >= {{ (int)($threshold->min_score_safe ?? 70) }}" color="emerald" />
+        <x-stat-card title="Kehadiran Total" :value="number_format((float) ($riskAssessment?->attendance_rate ?? 100), 1) . '%'" subtitle="Target aman ≥ {{ (int)($threshold->min_attendance_safe ?? 80) }}%" color="indigo" />
+        <x-stat-card title="Rata-rata Nilai" :value="number_format((float) ($riskAssessment?->average_score ?? 100), 1)" subtitle="Target aman ≥ {{ (int)($threshold->min_score_safe ?? 70) }}" color="emerald" />
         <x-stat-card title="Mata Kuliah Aktif" :value="count($courseBreakdown)" subtitle="{{ $activeSemester?->name ?? 'Semester Aktif' }}" color="amber" />
     </div>
 
-    {{-- Chart + Progress per Course --}}
+    {{-- Chart + per-course distinction --}}
     <div class="grid gap-6 lg:grid-cols-12">
-        <div class="lg:col-span-5 rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
-            <h2 class="text-sm font-bold text-slate-900">Grafik Kehadiran &amp; Nilai per Mata Kuliah</h2>
-            <div class="mt-4 h-64">
+        <div class="card card-body lg:col-span-5">
+            <h2 class="panel-title">Kehadiran &amp; nilai per mata kuliah</h2>
+            <div class="mt-4 h-60">
                 <canvas id="studentCourseChart"></canvas>
             </div>
         </div>
 
-        <div class="lg:col-span-7 space-y-3">
+        <div class="space-y-3 lg:col-span-7">
             @forelse ($courseBreakdown as $row)
-                <div class="rounded-xl border border-slate-200 bg-white p-5 shadow-sm space-y-3">
+                <div class="card card-body space-y-3">
                     <div class="flex flex-wrap items-center justify-between gap-2">
                         <div>
-                            <span class="font-mono text-xs font-bold text-indigo-700">{{ $row['course_code'] }}</span>
-                            <h3 class="text-sm font-bold text-slate-900">{{ $row['course_name'] }}</h3>
-                            <p class="text-xs text-slate-500">{{ $row['lecturer_name'] }} &bull; {{ $row['sks'] }} SKS</p>
+                            <span class="font-mono text-[11px] font-semibold text-navy-700">{{ $row['course_code'] }}</span>
+                            <h3 class="mt-0.5 font-display text-base font-semibold text-ink-900">{{ $row['course_name'] }}</h3>
+                            <p class="text-xs text-ink-500">{{ $row['lecturer_name'] }} &bull; {{ $row['sks'] }} SKS</p>
                         </div>
                         <div class="text-right text-xs">
-                            <p>Nilai: <strong class="text-sm {{ $row['average_score'] < ($threshold->min_score_warning ?? 55) ? 'text-rose-600' : ($row['average_score'] < ($threshold->min_score_safe ?? 70) ? 'text-amber-600' : 'text-emerald-700') }}">{{ $row['has_assessments'] ? number_format($row['average_score'], 1) : '-' }}</strong></p>
-                            <p class="text-slate-500">Hadir: {{ $row['hadir'] }}/{{ $row['total_meetings'] }} (Alpa: {{ $row['alpa'] }})</p>
+                            <p class="text-ink-500">Nilai</p>
+                            <p class="tabular text-lg font-semibold {{ $row['average_score'] < ($threshold->min_score_warning ?? 55) ? 'text-seal-700' : ($row['average_score'] < ($threshold->min_score_safe ?? 70) ? 'text-ochre-700' : 'text-moss-700') }}">{{ $row['has_assessments'] ? number_format($row['average_score'], 1) : '—' }}</p>
+                            <p class="tabular text-ink-500">Hadir {{ $row['hadir'] }}/{{ $row['total_meetings'] }} &bull; Alpa {{ $row['alpa'] }}</p>
                         </div>
                     </div>
 
-                    {{-- Progress bar kehadiran --}}
                     <div>
-                        <div class="flex justify-between text-[11px] font-semibold mb-1">
-                            <span class="text-slate-500">Persentase Kehadiran</span>
-                            <span>{{ number_format($row['attendance_rate'], 1) }}%</span>
+                        <div class="mb-1 flex justify-between text-[11px] font-semibold">
+                            <span class="uppercase tracking-[0.1em] text-ink-500">Persentase Kehadiran</span>
+                            <span class="tabular">{{ number_format($row['attendance_rate'], 1) }}%</span>
                         </div>
-                        <div class="h-2 w-full rounded-full bg-slate-100 overflow-hidden">
-                            @php
-                                $barColor = $row['attendance_rate'] < ($threshold->min_attendance_warning ?? 65)
-                                    ? 'bg-rose-500'
-                                    : ($row['attendance_rate'] < ($threshold->min_attendance_safe ?? 80) ? 'bg-amber-500' : 'bg-emerald-500');
-                            @endphp
-                            <div class="h-full rounded-full {{ $barColor }}" style="width: {{ min(100, max(0, $row['attendance_rate'])) }}%"></div>
+                        @php
+                            $barColor = $row['attendance_rate'] < ($threshold->min_attendance_warning ?? 65)
+                                ? 'bg-seal-600'
+                                : ($row['attendance_rate'] < ($threshold->min_attendance_safe ?? 80) ? 'bg-ochre-500' : 'bg-moss-600');
+                        @endphp
+                        <div class="distinction">
+                            <span class="distinction-fill {{ $barColor }}" style="width: {{ min(100, max(0, $row['attendance_rate'])) }}%"></span>
                         </div>
                     </div>
 
                     @if (!empty($row['assessments']))
                         <div class="flex flex-wrap gap-2 pt-1">
                             @foreach ($row['assessments'] as $a)
-                                <span class="inline-flex items-center gap-1 rounded-md bg-slate-50 px-2 py-1 text-[11px] ring-1 ring-slate-200">
-                                    <span class="text-slate-500">{{ $a['title'] }}:</span>
-                                    <strong class="text-slate-800">{{ number_format($a['score'], 0) }}</strong>
+                                <span class="inline-flex items-center gap-1 rounded-[3px] border border-slate-200 bg-paper-100 px-2 py-1 text-[11px]">
+                                    <span class="text-ink-500">{{ $a['title'] }}</span>
+                                    <strong class="tabular text-ink-800">{{ number_format($a['score'], 0) }}</strong>
                                 </span>
                             @endforeach
                         </div>
@@ -133,15 +134,18 @@
             data: {
                 labels,
                 datasets: [
-                    { label: 'Kehadiran (%)', data: attData, backgroundColor: '#4f46e5', borderRadius: 6 },
-                    { label: 'Rata Nilai', data: scoreData, backgroundColor: '#10b981', borderRadius: 6 }
+                    { label: 'Kehadiran (%)', data: attData, backgroundColor: '#12315c', borderRadius: 3 },
+                    { label: 'Rata Nilai', data: scoreData, backgroundColor: '#b4842a', borderRadius: 3 }
                 ]
             },
             options: {
                 responsive: true,
                 maintainAspectRatio: false,
-                scales: { y: { beginAtZero: true, max: 100 } },
-                plugins: { legend: { position: 'bottom' } }
+                scales: {
+                    y: { beginAtZero: true, max: 100, grid: { color: 'rgba(216,204,182,0.5)' }, ticks: { font: { family: '"Public Sans", sans-serif', size: 10 } } },
+                    x: { grid: { display: false }, ticks: { font: { family: '"Public Sans", sans-serif', size: 10 } } }
+                },
+                plugins: { legend: { position: 'bottom', labels: { boxWidth: 10, padding: 16, font: { family: '"Public Sans", sans-serif', size: 11 } } } }
             }
         });
     });

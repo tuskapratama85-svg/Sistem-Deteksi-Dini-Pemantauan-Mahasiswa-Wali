@@ -11,7 +11,7 @@
 @endsection
 
 @section('content')
-    <form method="GET" action="{{ route('pengampu.attendances.batch', $course) }}" class="rounded-xl border border-slate-200 bg-white p-4 shadow-sm flex flex-wrap items-center gap-3">
+    <form method="GET" action="{{ route('pengampu.attendances.batch', $course) }}" class="card card-body flex flex-wrap items-center gap-3">
         <label class="text-xs font-semibold text-slate-700">Pilih Pertemuan:</label>
         <select name="meeting_number" onchange="this.form.submit()" class="rounded-lg border border-slate-300 px-3 py-1.5 text-sm">
             @for ($i = 1; $i <= 16; $i++)
@@ -25,13 +25,13 @@
         @csrf
         <input type="hidden" name="meeting_number" value="{{ $meetingNumber }}">
 
-        <div class="rounded-xl border border-slate-200 bg-white p-4 shadow-sm flex flex-wrap items-center justify-between gap-4">
+        <div class="card card-body flex flex-wrap items-center justify-between gap-4">
             <div class="flex items-center gap-3">
                 <label class="text-xs font-semibold text-slate-700">Tanggal Pertemuan Ke-{{ $meetingNumber }}:</label>
                 <input type="date" name="meeting_date" value="{{ old('meeting_date', $defaultDate) }}" required
                        class="rounded-lg border border-slate-300 px-3 py-1.5 text-sm">
             </div>
-            <button type="submit" class="rounded-lg bg-indigo-700 px-5 py-2 text-xs font-semibold text-white hover:bg-indigo-800">
+            <button type="submit" class="btn btn-primary">
                 Simpan Semua Presensi
             </button>
         </div>

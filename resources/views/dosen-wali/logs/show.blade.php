@@ -5,13 +5,13 @@
 @section('header')
     <div><h1 class="text-xl font-bold text-slate-900">Detail Catatan Bimbingan</h1></div>
     <div class="flex gap-2">
-        <a href="{{ route('wali.logs.edit', $log) }}" class="rounded-lg bg-indigo-700 px-4 py-2 text-xs font-semibold text-white">Ubah</a>
-        <a href="{{ route('wali.logs.index') }}" class="rounded-lg border border-slate-300 bg-white px-4 py-2 text-xs font-semibold text-slate-700">Kembali</a>
+        <a href="{{ route('wali.logs.edit', $log) }}" class="btn btn-primary">Ubah</a>
+        <a href="{{ route('wali.logs.index') }}" class="btn btn-outline">Kembali</a>
     </div>
 @endsection
 
 @section('content')
-<div class="max-w-2xl rounded-xl border border-slate-200 bg-white p-6 shadow-sm space-y-4 text-sm">
+<div class="max-w-2xl card card-body space-y-4 text-sm">
     <div class="flex items-center justify-between border-b border-slate-100 pb-3">
         <div>
             <p class="font-bold text-slate-900">{{ $log->student?->name }} ({{ $log->student?->nim_nidn }})</p>

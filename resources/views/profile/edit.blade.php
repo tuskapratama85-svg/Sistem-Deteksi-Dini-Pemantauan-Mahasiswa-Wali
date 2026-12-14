@@ -10,7 +10,7 @@
 @endsection
 
 @section('content')
-<div class="max-w-2xl rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
+<div class="max-w-2xl card card-body">
     <form method="POST" action="{{ route('profile.update') }}" class="space-y-5">
         @csrf
         @method('PUT')
@@ -48,7 +48,7 @@
         </div>
 
         <div class="flex justify-end pt-2">
-            <button type="submit" class="rounded-lg bg-indigo-700 px-5 py-2.5 text-sm font-semibold text-white hover:bg-indigo-800 transition">
+            <button type="submit" class="btn btn-primary">
                 Simpan Perubahan
             </button>
         </div>

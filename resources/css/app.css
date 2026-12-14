@@ -6,4 +6,257 @@
     [x-cloak] {
         display: none !important;
     }
+
+    :root {
+        color-scheme: light;
+        --paper: 247 241 230;
+        --ink: 19 28 47;
+        --navy: 18 49 92;
+        --rule: 216 204 182;
+    }
+
+    html {
+        -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+        @apply bg-paper-100 text-ink-800;
+        font-feature-settings: 'kern' 1, 'liga' 1;
+        background-image:
+            radial-gradient(circle at 100% 0%, rgba(18, 49, 92, 0.045), transparent 42%),
+            radial-gradient(circle at 0% 100%, rgba(169, 52, 43, 0.035), transparent 46%);
+        background-attachment: fixed;
+    }
+
+    h1, h2, h3, h4 {
+        @apply font-display tracking-tight text-ink-900;
+        font-feature-settings: 'kern' 1, 'liga' 1;
+    }
+
+    ::selection {
+        background-color: rgba(18, 49, 92, 0.16);
+        color: #131c2f;
+    }
+
+    a {
+        text-underline-offset: 0.18em;
+    }
+
+    :focus-visible {
+        outline: none;
+        box-shadow: 0 0 0 2px #f7f1e6, 0 0 0 4px rgba(18, 49, 92, 0.5);
+        border-radius: 3px;
+    }
+
+    ::-webkit-scrollbar {
+        width: 12px;
+        height: 12px;
+    }
+    ::-webkit-scrollbar-track {
+        background: #efe6d3;
+    }
+    ::-webkit-scrollbar-thumb {
+        background: #cdbfa3;
+        border: 3px solid #efe6d3;
+        border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+        background: #b7a884;
+    }
+
+    input, textarea, select {
+        caret-color: #163c74;
+    }
+
+    .tabular {
+        font-variant-numeric: tabular-nums;
+        font-feature-settings: 'tnum' 1;
+    }
+}
+
+@layer components {
+    .card {
+        @apply rounded-ledger border border-slate-200 bg-paper-50 shadow-paper;
+    }
+    .card-body {
+        @apply p-5 sm:p-6;
+    }
+
+    .section-label {
+        @apply text-[11px] font-semibold uppercase tracking-[0.16em] text-ink-500;
+    }
+    .display-title {
+        @apply font-display text-xl font-semibold tracking-tight text-ink-900;
+    }
+    .panel-title {
+        @apply font-display text-base font-semibold text-ink-900;
+    }
+    .rule {
+        @apply border-slate-200;
+    }
+
+    .metric-label {
+        @apply text-[11px] font-semibold uppercase tracking-[0.14em] text-ink-500;
+    }
+    .metric-figure {
+        @apply font-display text-3xl font-semibold text-ink-900;
+        font-variant-numeric: tabular-nums;
+        font-feature-settings: 'tnum' 1;
+    }
+
+    /* Ledger distinction bar: a ruled scale, not a rounded progress pill */
+    .distinction {
+        @apply relative h-[6px] w-full overflow-hidden rounded-[2px] bg-paper-200;
+        background-image: repeating-linear-gradient(90deg, rgba(216, 204, 182, 0.0) 0 15px, rgba(216, 204, 182, 0.9) 15px 16px);
+    }
+    .distinction-fill {
+        @apply absolute inset-y-0 left-0 rounded-[1px];
+    }
+
+    .btn {
+        @apply inline-flex items-center justify-center gap-2 rounded-md border border-transparent px-3.5 py-2 text-xs font-semibold tracking-wide transition-colors duration-150;
+        font-variant-numeric: tabular-nums;
+    }
+    .btn:focus-visible {
+        @apply outline-none ring-2 ring-navy-600/40 ring-offset-2 ring-offset-paper-50;
+        box-shadow: none;
+    }
+    .btn-primary {
+        @apply bg-navy-800 text-paper-50 hover:bg-navy-900;
+        box-shadow: 0 1px 0 rgba(10, 27, 51, 0.35);
+    }
+    .btn-outline {
+        @apply border-slate-300 bg-paper-50 text-ink-800 hover:bg-paper-100;
+    }
+    .btn-ghost {
+        @apply text-ink-700 hover:bg-paper-100;
+    }
+    .btn-danger {
+        @apply bg-seal-600 text-paper-50 hover:bg-seal-700;
+    }
+    .btn-sm {
+        @apply px-2.5 py-1.5 text-[11px];
+    }
+
+    .field {
+        @apply w-full rounded-md border border-slate-300 bg-white px-3 py-2 text-sm text-ink-800 placeholder:text-slate-400 transition-colors;
+    }
+    .field:focus {
+        @apply border-navy-600 outline-none ring-2 ring-navy-600/15;
+        box-shadow: none;
+    }
+    .field-label {
+        @apply mb-1.5 block text-[11px] font-semibold uppercase tracking-[0.12em] text-ink-600;
+    }
+
+    .tag {
+        @apply inline-flex items-center gap-1.5 rounded-[3px] border px-2 py-0.5 text-[11px] font-semibold uppercase tracking-[0.1em];
+    }
+
+    /* ---- Signature move: the registrar seal ---- */
+    .stamp {
+        @apply relative inline-flex items-center gap-1.5 rounded-full border-2 px-3 py-1 font-display text-[11px] font-bold uppercase leading-none tracking-[0.18em];
+        transform: rotate(-6deg);
+        background-image: radial-gradient(circle at 30% 20%, rgba(255, 255, 255, 0.35), transparent 60%);
+    }
+    .stamp::before {
+        content: '';
+        position: absolute;
+        inset: 3px;
+        border: 1px solid currentColor;
+        border-radius: inherit;
+        opacity: 0.45;
+        pointer-events: none;
+    }
+    .stamp-lg {
+        @apply px-5 py-2.5 text-sm tracking-[0.22em];
+    }
+    .stamp-dot {
+        @apply inline-block h-1.5 w-1.5 rounded-full bg-current;
+    }
+
+    .stamp--aman {
+        @apply border-moss-600 text-moss-700;
+        background-color: rgba(53, 132, 95, 0.08);
+    }
+    .stamp--perlu_perhatian {
+        @apply border-ochre-600 text-ochre-700;
+        background-color: rgba(180, 132, 42, 0.09);
+    }
+    .stamp--kritis {
+        @apply border-seal-600 text-seal-700;
+        background-color: rgba(169, 52, 43, 0.09);
+    }
+
+    .stamp-press {
+        animation: stamp-press 320ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+    }
+
+    /* Compact stamped tag for dense tables */
+    .risk-tag {
+        @apply inline-flex items-center gap-1.5 rounded-[3px] border px-2 py-0.5 text-[10.5px] font-bold uppercase tracking-[0.1em];
+    }
+    .risk-tag--aman {
+        @apply border-moss-600/40 bg-moss-50 text-moss-700;
+    }
+    .risk-tag--perlu_perhatian {
+        @apply border-ochre-600/40 bg-ochre-50 text-ochre-700;
+    }
+    .risk-tag--kritis {
+        @apply border-seal-600/40 bg-seal-50 text-seal-700;
+    }
+
+    .nav-link {
+        @apply flex items-center gap-3 rounded-md px-3 py-2 text-sm font-medium text-ink-600 transition-colors;
+    }
+    .nav-link:hover {
+        @apply bg-paper-200/70 text-ink-900;
+    }
+    .nav-link-active {
+        @apply bg-navy-800 font-semibold text-paper-50;
+    }
+    .nav-link-active:hover {
+        @apply bg-navy-900 text-paper-50;
+    }
+
+    .ledger-table {
+        @apply w-full border-collapse text-sm;
+    }
+    .ledger-table thead th {
+        @apply border-b border-slate-300 bg-paper-100 px-3 py-2.5 text-left text-[10.5px] font-semibold uppercase tracking-[0.12em] text-ink-500;
+    }
+    .ledger-table tbody td {
+        @apply border-b border-slate-200 px-3 py-3 align-middle text-ink-800;
+    }
+    .ledger-table tbody tr:hover {
+        @apply bg-paper-100/70;
+    }
+    .ledger-table .num {
+        @apply text-right;
+        font-variant-numeric: tabular-nums;
+    }
+
+    .paper-input {
+        @apply rounded-md border border-slate-300 bg-white px-3 py-2 text-sm;
+    }
+}
+
+@layer utilities {
+    .text-balance {
+        text-wrap: balance;
+    }
+    .text-pretty {
+        text-wrap: pretty;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: 0.001ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.001ms !important;
+    }
+    .stamp {
+        transform: rotate(-6deg);
+    }
 }

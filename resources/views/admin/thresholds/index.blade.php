@@ -7,7 +7,7 @@
         <h1 class="text-xl font-bold text-slate-900">Pengaturan Ambang Batas Risiko</h1>
         <p class="text-sm text-slate-500">Konfigurasi batas minimal kehadiran, nilai berkala, dan bobot skor risiko per semester.</p>
     </div>
-    <a href="{{ route('admin.thresholds.create') }}" class="rounded-lg bg-indigo-700 px-4 py-2 text-xs font-semibold text-white hover:bg-indigo-800">+ Tambah Threshold</a>
+    <a href="{{ route('admin.thresholds.create') }}" class="btn btn-primary">+ Tambah Threshold</a>
 @endsection
 
 @section('content')

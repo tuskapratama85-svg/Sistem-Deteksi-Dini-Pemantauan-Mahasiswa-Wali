@@ -11,7 +11,7 @@
 @endsection
 
 @section('content')
-<div class="max-w-2xl rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
+<div class="max-w-2xl card card-body">
     <form method="POST" action="{{ route('admin.users.update', $user) }}" class="space-y-4">
         @csrf
         @method('PUT')
@@ -50,8 +50,8 @@
         </div>
 
         <div class="flex justify-end gap-2 pt-2">
-            <a href="{{ route('admin.users.index') }}" class="rounded-lg border border-slate-300 px-4 py-2 text-xs font-semibold text-slate-700">Batal</a>
-            <button type="submit" class="rounded-lg bg-indigo-700 px-5 py-2 text-xs font-semibold text-white hover:bg-indigo-800">Perbarui Pengguna</button>
+            <a href="{{ route('admin.users.index') }}" class="btn btn-outline">Batal</a>
+            <button type="submit" class="btn btn-primary">Perbarui Pengguna</button>
         </div>
     </form>
 </div>

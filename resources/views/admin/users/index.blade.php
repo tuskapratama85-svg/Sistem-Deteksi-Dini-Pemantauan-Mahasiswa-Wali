@@ -7,13 +7,13 @@
         <h1 class="text-xl font-bold text-slate-900">Data Pengguna</h1>
         <p class="text-sm text-slate-500">Kelola akun Admin Prodi, Dosen Wali, Dosen Pengampu, dan Mahasiswa.</p>
     </div>
-    <a href="{{ route('admin.users.create') }}" class="inline-flex items-center rounded-lg bg-indigo-700 px-4 py-2 text-xs font-semibold text-white hover:bg-indigo-800 transition">
+    <a href="{{ route('admin.users.create') }}" class="btn btn-primary">
         + Tambah Pengguna
     </a>
 @endsection
 
 @section('content')
-    <form method="GET" action="{{ route('admin.users.index') }}" class="rounded-xl border border-slate-200 bg-white p-4 shadow-sm flex flex-col sm:flex-row gap-3">
+    <form method="GET" action="{{ route('admin.users.index') }}" class="card card-body flex flex-col sm:flex-row gap-3">
         <input type="text" name="q" value="{{ $search }}" placeholder="Cari nama, email, atau NIM/NIDN..."
                class="flex-1 rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-indigo-600 focus:outline-none">
         <select name="role" class="rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-indigo-600 focus:outline-none">
@@ -23,7 +23,7 @@
             <option value="dosen_pengampu" @selected($role === 'dosen_pengampu')>Dosen Pengampu</option>
             <option value="mahasiswa" @selected($role === 'mahasiswa')>Mahasiswa</option>
         </select>
-        <button type="submit" class="rounded-lg bg-slate-800 px-4 py-2 text-xs font-semibold text-white hover:bg-slate-900">Filter</button>
+        <button type="submit" class="btn btn-primary">Filter</button>
     </form>
 
     @if ($users->isEmpty())

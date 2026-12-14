@@ -8,14 +8,14 @@
         <p class="text-sm text-slate-500">{{ $user->roleLabel() }} &bull; {{ $user->nim_nidn }}</p>
     </div>
     <div class="flex gap-2">
-        <a href="{{ route('admin.users.edit', $user) }}" class="rounded-lg bg-indigo-700 px-4 py-2 text-xs font-semibold text-white">Ubah</a>
-        <a href="{{ route('admin.users.index') }}" class="rounded-lg border border-slate-300 bg-white px-4 py-2 text-xs font-semibold text-slate-700">Kembali</a>
+        <a href="{{ route('admin.users.edit', $user) }}" class="btn btn-primary">Ubah</a>
+        <a href="{{ route('admin.users.index') }}" class="btn btn-outline">Kembali</a>
     </div>
 @endsection
 
 @section('content')
 <div class="grid gap-6 md:grid-cols-2">
-    <div class="rounded-xl border border-slate-200 bg-white p-6 shadow-sm space-y-3 text-sm">
+    <div class="card card-body space-y-3 text-sm">
         <h2 class="font-bold text-slate-900 border-b border-slate-100 pb-2">Informasi Akun</h2>
         <p><span class="text-slate-500">NIM / NIDN:</span> <strong class="font-mono">{{ $user->nim_nidn }}</strong></p>
         <p><span class="text-slate-500">Email:</span> {{ $user->email }}</p>
@@ -23,7 +23,7 @@
         <p><span class="text-slate-500">Status:</span> {{ $user->is_active ? 'Aktif' : 'Nonaktif' }}</p>
     </div>
 
-    <div class="rounded-xl border border-slate-200 bg-white p-6 shadow-sm space-y-3 text-sm">
+    <div class="card card-body space-y-3 text-sm">
         <h2 class="font-bold text-slate-900 border-b border-slate-100 pb-2">Keterkaitan Akademik</h2>
         @if ($user->role === 'mahasiswa')
             <p><span class="text-slate-500">Dosen Wali:</span> {{ $user->advisorship?->advisor?->name ?? 'Belum diplotting' }}</p>

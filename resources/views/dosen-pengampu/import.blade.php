@@ -11,7 +11,7 @@
 
 @section('content')
 <div class="grid gap-6 lg:grid-cols-12">
-    <div class="lg:col-span-7 rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
+    <div class="lg:col-span-7 card card-body">
         <form method="POST" action="{{ route('pengampu.import.process') }}" enctype="multipart/form-data" class="space-y-4">
             @csrf
 
@@ -35,17 +35,17 @@
             <div>
                 <label class="block text-xs font-semibold text-slate-700 mb-1.5">File CSV / XLSX (Maks 5 MB)</label>
                 <input type="file" name="file" accept=".csv,.txt,.xlsx" required
-                       class="block w-full rounded-lg border border-slate-300 bg-slate-50 px-3 py-2 text-sm file:mr-4 file:rounded-md file:border-0 file:bg-indigo-700 file:px-3 file:py-1.5 file:text-xs file:font-semibold file:text-white hover:file:bg-indigo-800">
+                       class="block w-full rounded-lg border border-slate-300 bg-slate-50 px-3 py-2 text-sm file:mr-4 file:rounded-md file:border-0 file:bg-navy-800 file:px-3 file:py-1.5 file:text-xs file:font-semibold file:text-white hover:file:bg-navy-900">
             </div>
 
-            <button type="submit" class="rounded-lg bg-indigo-700 px-5 py-2.5 text-xs font-semibold text-white hover:bg-indigo-800">
+            <button type="submit" class="btn btn-primary">
                 Proses Impor &amp; Sinkronkan Risiko
             </button>
         </form>
     </div>
 
     <div class="lg:col-span-5 space-y-4">
-        <div class="rounded-xl border border-slate-200 bg-white p-6 shadow-sm space-y-3">
+        <div class="card card-body space-y-3">
             <h2 class="text-sm font-bold text-slate-900">Unduh Template CSV</h2>
             <p class="text-xs text-slate-600">Gunakan template resmi agar urutan kolom sesuai dengan format sistem.</p>
             <div class="flex flex-col gap-2 pt-1">
@@ -64,7 +64,7 @@
 
         @if (session('import_result'))
             @php $res = session('import_result'); @endphp
-            <div class="rounded-xl border border-slate-200 bg-white p-5 shadow-sm space-y-3">
+            <div class="card card-body space-y-3">
                 <h3 class="text-sm font-bold text-slate-900">Laporan Hasil Impor</h3>
                 <p class="text-xs text-emerald-700 font-semibold">Berhasil diproses: {{ $res['success_count'] }} baris</p>
                 @if (!empty($res['failed_rows']))

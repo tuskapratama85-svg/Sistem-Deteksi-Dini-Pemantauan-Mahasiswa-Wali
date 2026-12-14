@@ -11,12 +11,12 @@
         @if ($courses->isNotEmpty())
             <a href="{{ route('pengampu.attendances.batch', $courses->first()) }}" class="rounded-lg bg-emerald-600 px-3.5 py-2 text-xs font-semibold text-white hover:bg-emerald-700">Input Batch Pertemuan</a>
         @endif
-        <a href="{{ route('pengampu.attendances.create') }}" class="rounded-lg bg-indigo-700 px-3.5 py-2 text-xs font-semibold text-white hover:bg-indigo-800">+ Tambah Presensi</a>
+        <a href="{{ route('pengampu.attendances.create') }}" class="btn btn-primary">+ Tambah Presensi</a>
     </div>
 @endsection
 
 @section('content')
-    <form method="GET" action="{{ route('pengampu.attendances.index') }}" class="rounded-xl border border-slate-200 bg-white p-4 shadow-sm flex flex-col sm:flex-row gap-3">
+    <form method="GET" action="{{ route('pengampu.attendances.index') }}" class="card card-body flex flex-col sm:flex-row gap-3">
         <input type="text" name="q" value="{{ $search }}" placeholder="Cari nama atau NIM mahasiswa..." class="flex-1 rounded-lg border border-slate-300 px-3 py-2 text-sm">
         <select name="course_id" class="rounded-lg border border-slate-300 px-3 py-2 text-sm">
             <option value="">Semua Mata Kuliah</option>

@@ -408,22 +408,26 @@ Semua akun demo menggunakan kata sandi default **`password123`** (di-hash via `H
 ## 5. Spesifikasi Komponen UI Blade & Tailwind CSS
 
 ### 5.1 Identitas Visual & Palet Semantik
-- **Tema Utama:** Akademik Modern & Bersih (identitas FPMIPA UPI — latar `bg-slate-50`, kartu `bg-white border border-slate-200 rounded-xl shadow-sm`, aksen utama `indigo-700` / `blue-900`).
-- **Tipografi:** `Inter` / `Plus Jakarta Sans` via Google Fonts atau system sans-serif stack Tailwind.
-- **Warna Semantik Status Risiko (Konsisten di Seluruh Role):**
-  - **Aman:** `bg-emerald-50 text-emerald-700 ring-1 ring-emerald-600/20`
-  - **Perlu Perhatian:** `bg-amber-50 text-amber-700 ring-1 ring-amber-600/20`
-  - **Kritis:** `bg-rose-50 text-rose-700 ring-1 ring-rose-600/20`
+- **Tema Utama — "Rapor & Cap Registrasi":** Dunia visual buku rapor dan cap/stempel registrasi akademik. Latar `bg-paper-50` (krem hangat) dengan garis `rule`, teks `ink-900`, rel navigasi institusional `bg-navy-900`, dan kartu `card` (permukaan `paper-50`, garis pemetaan `rule`, sudut `rounded-lg`/`ledger`, bayangan `shadow-paper`).
+- **Tipografi:** `Spectral` (serif) untuk judul via `font-display`, `Public Sans` untuk teks & UI, `Spline Sans Mono` untuk NIM/NIDN/kode MK, serta angka `tabular` agar kolom rapor rata.
+- **Komponen utilitas (`resources/css/app.css`):** `card`/`card-body`, `btn` (`-primary`, `-outline`, `-ghost`, `-danger`, `-sm`), `field`/`field-label`, `tag`, `section-label`, `panel-title`, `display-title`, `metric-label`/`metric-figure`, `distinction`/`distinction-fill` (bar bukti kehadiran/nilai bergaris), `ledger-table`, `nav-link`/`nav-link-active`, `risk-tag`.
+- **Signature — Cap Registrasi:** kelas `.stamp` (+ `.stamp--aman`, `.stamp--perlu_perhatian`, `.stamp--kritis`, `.stamp-lg`) dengan animasi `stamp-press` (patuh `prefers-reduced-motion`). Dipakai sebagai keputusan akhir status risiko, bukan pill generik.
+- **Warna Semantik Status Risiko (dipetakan di `tailwind.config.js`):**
+  - **Aman:** `moss` (hijau tenang) — `bg-moss-50 text-moss-700 ring-1 ring-moss-600/20`
+  - **Perlu Perhatian:** `ochre` (kuning tua) — `bg-ochre-50 text-ochre-700 ring-1 ring-ochre-600/20`
+  - **Kritis:** `seal` (merah cap/vermilion) — `bg-seal-50 text-seal-700 ring-1 ring-seal-600/20`
+- **Pemetaan skala legacy:** utilitas lama `slate`/`indigo`/`emerald`/`amber`/`rose` dipetakan ulang ke palet baru sehingga halaman yang belum disentuh tetap konsisten dalam dunia visual yang sama.
 
 ### 5.2 Layout & Komponen Reusable (`resources/views/components/`)
-1. **`layouts/guest.blade.php`:** Navbar publik (Logo AEWS Prodi Ilkom UPI, tautan *Tentang*, *Statistik Prodi*, tombol *Masuk / Dasbor Saya*), hero section, dan footer identitas tugas besar.
-2. **`layouts/app.blade.php`:** Shell aplikasi terautentikasi dengan *responsive collapsible sidebar* (menu berubah otomatis berdasarkan `auth()->user()->role`), *topbar* (nama semester aktif, badge notifikasi peringatan dini untuk Dosen Wali & Mahasiswa, dropdown profil/logout), serta area `@yield('content')` / `{{ $slot }}`.
-3. **`<x-stat-card>`:** Kartu metrik KPI dengan properti `title`, `value`, `subtitle`, `icon`, dan `color` (`indigo`, `emerald`, `amber`, `rose`).
-4. **`<x-risk-badge :level="$riskLevel" />`:** Badge standar yang memetakan `'aman'`, `'perlu_perhatian'`, `'kritis'` ke label bahasa Indonesia dan warna semantik.
-5. **`<x-alert />`:** Menampilkan flash message `session('success')`, `session('error')`, `session('warning')`, dan ringkasan error validasi `$errors->any()`.
-6. **`<x-data-table>`:** Wrapper tabel responsif `overflow-x-auto` dengan header seragam, zebra/hover row, dan slot paginasi Laravel (`links()`).
-7. **`<x-modal>`:** Modal konfirmasi hapus data & detail singkat berbasis Alpine.js.
-8. **`<x-empty-state>`:** Tampilan informatif jika data tabel/pencarian masih kosong disertai CTA tombol tambah data.
+1. **`layouts/guest.blade.php`:** Navbar publik (monogram Prodi Ilkom UPI), hero jenis *specimen record* tanpa gradient, kartu contoh status ber-cap, tabel prosedur, distribusi risiko (doughnut) & ambang batas ber-stempel, footer identitas tugas besar.
+2. **`layouts/app.blade.php`:** Shell terautentikasi: rel navigasi navy (`partials/sidebar`) + topbar (chip semester aktif, notifikasi peringatan dini untuk Dosen Wali & Mahasiswa, dropdown profil/logout), serta area `@yield('content')`.
+3. **`<x-stat-card>`:** Metrik bergaya baris rapor — label `metric-label`, angka `metric-figure` tabular, dan catatan; tanpa ikon-tile. Properti `title`, `value`, `subtitle`, `color`.
+4. **`<x-risk-badge :level="$riskLevel" />`:** Badge/tag status risiko standar yang memetakan `'aman'`, `'perlu_perhatian'`, `'kritis'` ke label Indonesia dan warna semantik `moss`/`ochre`/`seal`.
+5. **`<x-alert />`:** Flash message `success`/`error`/`warning` + ringkasan error validasi `$errors->any()`.
+6. **`<x-data-table>`:** Tabel `ledger-table` responsif dengan header tegas, hover, dan slot paginasi Laravel (`links()`).
+7. **`<x-modal>`:** Modal konfirmasi hapus/detail berbasis Alpine.js.
+8. **`<x-empty-state>`:** Keadaan kosong informatif jika data/pencarian kosong + CTA.
+9. **`<x-form-input>`, `<x-status-badge>`:** Field terstandardisasi (`field`/`field-label`) dan badge status entitas.
 
 ### 5.3 Perbedaan Halaman Antar Peran (Ketentuan Tugas Besar)
 - **Halaman Guest (`/`):** Menampilkan profil AEWS Prodi Pendidikan Ilmu Komputer, penjelasan kategori risiko (*Aman / Perlu Perhatian / Kritis*), grafik donut distribusi kesehatan akademik prodi secara **anonim/agregat**, serta tombol menuju `/login`.

@@ -8,13 +8,13 @@
         <p class="text-sm text-slate-500">Dokumentasi bimbingan akademik mahasiswa untuk bukti BKD dan akreditasi prodi.</p>
     </div>
     <div class="flex gap-2">
-        <a href="{{ route('wali.reports.pdf') }}" class="rounded-lg border border-slate-300 bg-white px-3.5 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50">Ekspor PDF</a>
-        <a href="{{ route('wali.logs.create') }}" class="rounded-lg bg-indigo-700 px-4 py-2 text-xs font-semibold text-white hover:bg-indigo-800">+ Catat Bimbingan</a>
+        <a href="{{ route('wali.reports.pdf') }}" class="btn btn-outline">Ekspor PDF</a>
+        <a href="{{ route('wali.logs.create') }}" class="btn btn-primary">+ Catat Bimbingan</a>
     </div>
 @endsection
 
 @section('content')
-    <form method="GET" action="{{ route('wali.logs.index') }}" class="rounded-xl border border-slate-200 bg-white p-4 shadow-sm flex gap-3">
+    <form method="GET" action="{{ route('wali.logs.index') }}" class="card card-body flex gap-3">
         <input type="text" name="q" value="{{ $search }}" placeholder="Cari nama, NIM, atau ringkasan masalah..." class="flex-1 rounded-lg border border-slate-300 px-3 py-2 text-sm">
         <button type="submit" class="rounded-lg bg-slate-800 px-4 py-2 text-xs font-semibold text-white">Cari</button>
     </form>

@@ -10,14 +10,16 @@
      @keydown.escape.window="open = false"
      x-show="open"
      x-cloak
-     class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50 backdrop-blur-sm">
+     x-transition.opacity
+     class="fixed inset-0 z-50 flex items-center justify-center bg-ink-900/45 p-4">
     <div @click.away="open = false"
-         class="w-full {{ $maxWidth }} rounded-2xl border border-slate-200 bg-white p-6 shadow-xl">
-        <div class="flex items-center justify-between border-b border-slate-100 pb-3">
-            <h3 class="text-base font-bold text-slate-900">{{ $title }}</h3>
-            <button type="button" @click="open = false" class="text-slate-400 hover:text-slate-600 text-xl leading-none">&times;</button>
+         x-transition
+         class="w-full {{ $maxWidth }} rounded-ledger border border-slate-300 bg-paper-50 shadow-lift">
+        <div class="flex items-center justify-between border-b border-slate-200 px-6 py-4">
+            <h3 class="font-display text-base font-semibold text-ink-900">{{ $title }}</h3>
+            <button type="button" @click="open = false" class="text-xl leading-none text-ink-400 hover:text-ink-700" aria-label="Tutup">&times;</button>
         </div>
-        <div class="mt-4">
+        <div class="px-6 py-5">
             {{ $slot }}
         </div>
     </div>

@@ -6,27 +6,22 @@
 ])
 
 @php
-    $palette = match ($color) {
-        'emerald' => 'bg-emerald-50 text-emerald-700 ring-emerald-600/20',
-        'amber' => 'bg-amber-50 text-amber-700 ring-amber-600/20',
-        'rose' => 'bg-rose-50 text-rose-700 ring-rose-600/20',
-        default => 'bg-indigo-50 text-indigo-700 ring-indigo-600/20',
+    [$text, $mark] = match ($color) {
+        'emerald' => ['text-moss-600', 'bg-moss-600'],
+        'amber' => ['text-ochre-600', 'bg-ochre-600'],
+        'rose' => ['text-seal-600', 'bg-seal-600'],
+        default => ['text-navy-700', 'bg-navy-700'],
     };
 @endphp
 
-<div {{ $attributes->merge(['class' => 'rounded-xl border border-slate-200 bg-white p-5 shadow-sm']) }}>
-    <div class="flex items-start justify-between gap-4">
-        <div class="min-w-0">
-            <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">{{ $title }}</p>
-            <p class="mt-2 text-2xl font-bold tracking-tight text-slate-900">{{ $value }}</p>
-            @if ($subtitle)
-                <p class="mt-1 text-xs text-slate-500">{{ $subtitle }}</p>
-            @endif
-        </div>
-        @if (isset($icon))
-            <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl ring-1 {{ $palette }}">
-                {{ $icon }}
-            </div>
-        @endif
+<div {{ $attributes->merge(['class' => 'card card-body']) }}>
+    <div class="flex items-center justify-between gap-3">
+        <p class="metric-label">{{ $title }}</p>
+        <span class="h-2 w-2 shrink-0 rounded-[1px] {{ $mark }}" aria-hidden="true"></span>
     </div>
+    <p class="metric-figure mt-3 {{ $text }}">{{ $value }}</p>
+    @if ($subtitle)
+        <p class="mt-1 text-xs text-ink-500">{{ $subtitle }}</p>
+    @endif
+    <div class="mt-4 h-px w-full bg-slate-200" aria-hidden="true"></div>
 </div>

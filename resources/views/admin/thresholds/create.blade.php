@@ -8,7 +8,7 @@
 @endsection
 
 @section('content')
-<div class="max-w-2xl rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
+<div class="max-w-2xl card card-body">
     @if ($semesters->isEmpty())
         <p class="text-sm text-slate-600">Semua semester sudah memiliki pengaturan threshold. Anda dapat mengedit threshold yang sudah ada.</p>
     @else
@@ -35,8 +35,8 @@
                 <x-form-input name="score_weight" type="number" label="Bobot Nilai (%)" :value="60" required hint="Total bobot kehadiran + nilai harus = 100%" />
             </div>
             <div class="flex justify-end gap-2 pt-2">
-                <a href="{{ route('admin.thresholds.index') }}" class="rounded-lg border border-slate-300 px-4 py-2 text-xs font-semibold text-slate-700">Batal</a>
-                <button type="submit" class="rounded-lg bg-indigo-700 px-5 py-2 text-xs font-semibold text-white">Simpan</button>
+                <a href="{{ route('admin.thresholds.index') }}" class="btn btn-outline">Batal</a>
+                <button type="submit" class="btn btn-primary">Simpan</button>
             </div>
         </form>
     @endif

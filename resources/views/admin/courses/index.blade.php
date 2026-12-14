@@ -7,11 +7,11 @@
         <h1 class="text-xl font-bold text-slate-900">Mata Kuliah &amp; Peserta Kelas</h1>
         <p class="text-sm text-slate-500">Kelola mata kuliah, Dosen Pengampu, serta daftar mahasiswa peserta.</p>
     </div>
-    <a href="{{ route('admin.courses.create') }}" class="rounded-lg bg-indigo-700 px-4 py-2 text-xs font-semibold text-white hover:bg-indigo-800">+ Tambah Mata Kuliah</a>
+    <a href="{{ route('admin.courses.create') }}" class="btn btn-primary">+ Tambah Mata Kuliah</a>
 @endsection
 
 @section('content')
-    <form method="GET" action="{{ route('admin.courses.index') }}" class="rounded-xl border border-slate-200 bg-white p-4 shadow-sm flex flex-col sm:flex-row gap-3">
+    <form method="GET" action="{{ route('admin.courses.index') }}" class="card card-body flex flex-col sm:flex-row gap-3">
         <input type="text" name="q" value="{{ $search }}" placeholder="Cari kode atau nama mata kuliah..."
                class="flex-1 rounded-lg border border-slate-300 px-3 py-2 text-sm">
         <select name="semester_id" class="rounded-lg border border-slate-300 px-3 py-2 text-sm">
@@ -44,7 +44,7 @@
                 <td class="px-4 py-3 text-xs text-slate-700">{{ $course->lecturer?->name }}</td>
                 <td class="px-4 py-3 text-xs text-slate-600">{{ $course->semester?->name }}</td>
                 <td class="px-4 py-3 text-center">
-                    <span class="inline-flex rounded-full bg-indigo-50 px-2.5 py-0.5 text-xs font-semibold text-indigo-700">{{ $course->students_count }} Mhs</span>
+                    <span class="tag border-navy-600/30 bg-navy-50 tabular text-navy-700">{{ $course->students_count }} Mhs</span>
                 </td>
                 <td class="px-4 py-3 text-right space-x-2 whitespace-nowrap">
                     <a href="{{ route('admin.courses.show', $course) }}" class="text-xs font-semibold text-emerald-700 hover:underline">Kelola Peserta</a>

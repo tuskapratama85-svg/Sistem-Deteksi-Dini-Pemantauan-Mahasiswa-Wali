@@ -7,11 +7,11 @@
         <h1 class="text-xl font-bold text-slate-900">Plotting Perwalian Akademik</h1>
         <p class="text-sm text-slate-500">Pemetaan mahasiswa aktif ke Dosen Pembimbing Akademik (Dosen Wali) per semester.</p>
     </div>
-    <a href="{{ route('admin.advisorships.create') }}" class="rounded-lg bg-indigo-700 px-4 py-2 text-xs font-semibold text-white hover:bg-indigo-800">+ Tambah Plotting</a>
+    <a href="{{ route('admin.advisorships.create') }}" class="btn btn-primary">+ Tambah Plotting</a>
 @endsection
 
 @section('content')
-    <form method="GET" action="{{ route('admin.advisorships.index') }}" class="rounded-xl border border-slate-200 bg-white p-4 shadow-sm flex flex-col sm:flex-row gap-3">
+    <form method="GET" action="{{ route('admin.advisorships.index') }}" class="card card-body flex flex-col sm:flex-row gap-3">
         <input type="text" name="q" value="{{ $search }}" placeholder="Cari nama atau NIM mahasiswa..." class="flex-1 rounded-lg border border-slate-300 px-3 py-2 text-sm">
         <select name="advisor_id" class="rounded-lg border border-slate-300 px-3 py-2 text-sm">
             <option value="">Semua Dosen Wali</option>

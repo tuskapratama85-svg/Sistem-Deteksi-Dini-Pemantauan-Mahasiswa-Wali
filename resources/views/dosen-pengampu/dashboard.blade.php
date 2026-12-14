@@ -4,12 +4,12 @@
 
 @section('header')
     <div>
-        <h1 class="text-xl font-bold text-slate-900">Dasbor Dosen Pengampu</h1>
-        <p class="text-sm text-slate-500">Kelola presensi pertemuan dan nilai berkala mata kuliah yang Anda ampu.</p>
+        <h1 class="font-display text-xl font-semibold text-ink-900">Dasbor Dosen Pengampu</h1>
+        <p class="text-sm text-ink-600">Kelola presensi pertemuan dan nilai berkala mata kuliah yang Anda ampu.</p>
     </div>
     <div class="flex flex-wrap gap-2">
-        <a href="{{ route('pengampu.import.form') }}" class="rounded-lg bg-indigo-700 px-3.5 py-2 text-xs font-semibold text-white hover:bg-indigo-800">Impor CSV / Excel</a>
-        <a href="{{ route('pengampu.assessments.create') }}" class="rounded-lg border border-slate-300 bg-white px-3.5 py-2 text-xs font-semibold text-slate-700">+ Input Nilai</a>
+        <a href="{{ route('pengampu.import.form') }}" class="btn btn-primary">Impor CSV / Excel</a>
+        <a href="{{ route('pengampu.assessments.create') }}" class="btn btn-outline">+ Input Nilai</a>
     </div>
 @endsection
 
@@ -23,31 +23,22 @@
 
     <div class="grid gap-5 md:grid-cols-2">
         @forelse ($courses as $course)
-            <div class="rounded-xl border border-slate-200 bg-white p-6 shadow-sm flex flex-col justify-between gap-4">
+            <div class="card card-body flex flex-col justify-between gap-4">
                 <div>
                     <div class="flex items-center justify-between gap-2">
-                        <span class="rounded-full bg-indigo-50 px-2.5 py-0.5 text-xs font-bold font-mono text-indigo-700">{{ $course->code }}</span>
-                        <span class="text-xs text-slate-500">{{ $course->sks }} SKS &bull; {{ $course->typeLabel() }}</span>
+                        <span class="tag border-navy-600/40 bg-navy-50 text-navy-700 font-mono">{{ $course->code }}</span>
+                        <span class="tabular text-xs text-ink-500">{{ $course->sks }} SKS &bull; {{ $course->typeLabel() }}</span>
                     </div>
-                    <h2 class="mt-2 text-lg font-bold text-slate-900">{{ $course->name }}</h2>
-                    <p class="mt-1 text-xs text-slate-500">
+                    <h2 class="mt-2 font-display text-lg font-semibold text-ink-900">{{ $course->name }}</h2>
+                    <p class="mt-1 text-xs text-ink-500">
                         {{ $course->students_count }} Mahasiswa &bull; {{ $course->attendances_count }} Presensi &bull; {{ $course->assessments_count }} Nilai
                     </p>
                 </div>
 
-                <div class="flex flex-wrap gap-2 pt-3 border-t border-slate-100">
-                    <a href="{{ route('pengampu.attendances.batch', $course) }}"
-                       class="rounded-lg bg-indigo-700 px-3 py-1.5 text-xs font-semibold text-white hover:bg-indigo-800 transition">
-                        Input Presensi Kelas
-                    </a>
-                    <a href="{{ route('pengampu.attendances.index', ['course_id' => $course->id]) }}"
-                       class="rounded-lg border border-slate-300 px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-50">
-                        Riwayat Presensi
-                    </a>
-                    <a href="{{ route('pengampu.assessments.index', ['course_id' => $course->id]) }}"
-                       class="rounded-lg border border-slate-300 px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-50">
-                        Data Nilai
-                    </a>
+                <div class="flex flex-wrap gap-2 border-t border-slate-200 pt-3">
+                    <a href="{{ route('pengampu.attendances.batch', $course) }}" class="btn btn-primary btn-sm">Input Presensi Kelas</a>
+                    <a href="{{ route('pengampu.attendances.index', ['course_id' => $course->id]) }}" class="btn btn-outline btn-sm">Riwayat Presensi</a>
+                    <a href="{{ route('pengampu.assessments.index', ['course_id' => $course->id]) }}" class="btn btn-outline btn-sm">Data Nilai</a>
                 </div>
             </div>
         @empty

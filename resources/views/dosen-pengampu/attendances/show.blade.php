@@ -4,11 +4,11 @@
 
 @section('header')
     <div><h1 class="text-xl font-bold text-slate-900">Detail Presensi</h1></div>
-    <a href="{{ route('pengampu.attendances.index') }}" class="rounded-lg border border-slate-300 bg-white px-4 py-2 text-xs font-semibold text-slate-700">Kembali</a>
+    <a href="{{ route('pengampu.attendances.index') }}" class="btn btn-outline">Kembali</a>
 @endsection
 
 @section('content')
-<div class="max-w-xl rounded-xl border border-slate-200 bg-white p-6 shadow-sm space-y-3 text-sm">
+<div class="max-w-xl card card-body space-y-3 text-sm">
     <p><span class="text-slate-500">Mata Kuliah:</span> <strong>{{ $attendance->course?->code }} — {{ $attendance->course?->name }}</strong></p>
     <p><span class="text-slate-500">Mahasiswa:</span> <strong>{{ $attendance->student?->name }}</strong> ({{ $attendance->student?->nim_nidn }})</p>
     <p><span class="text-slate-500">Pertemuan Ke:</span> {{ $attendance->meeting_number }}</p>

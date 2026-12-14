@@ -7,11 +7,11 @@
         <h1 class="text-xl font-bold text-slate-900">Data Nilai Berkala</h1>
         <p class="text-sm text-slate-500">Kelola nilai Kuis, Praktikum, Tugas, dan UTS mahasiswa pada kelas Anda.</p>
     </div>
-    <a href="{{ route('pengampu.assessments.create') }}" class="rounded-lg bg-indigo-700 px-4 py-2 text-xs font-semibold text-white hover:bg-indigo-800">+ Tambah Nilai</a>
+    <a href="{{ route('pengampu.assessments.create') }}" class="btn btn-primary">+ Tambah Nilai</a>
 @endsection
 
 @section('content')
-    <form method="GET" action="{{ route('pengampu.assessments.index') }}" class="rounded-xl border border-slate-200 bg-white p-4 shadow-sm flex flex-col sm:flex-row gap-3">
+    <form method="GET" action="{{ route('pengampu.assessments.index') }}" class="card card-body flex flex-col sm:flex-row gap-3">
         <input type="text" name="q" value="{{ $search }}" placeholder="Cari nama, NIM, atau judul evaluasi..." class="flex-1 rounded-lg border border-slate-300 px-3 py-2 text-sm">
         <select name="course_id" class="rounded-lg border border-slate-300 px-3 py-2 text-sm">
             <option value="">Semua Mata Kuliah</option>

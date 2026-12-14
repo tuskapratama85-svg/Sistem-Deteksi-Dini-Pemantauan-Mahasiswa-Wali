@@ -4,11 +4,11 @@
 
 @section('header')
     <div><h1 class="text-xl font-bold text-slate-900">Detail Konsultasi</h1></div>
-    <a href="{{ route('mahasiswa.consultations.index') }}" class="rounded-lg border border-slate-300 bg-white px-4 py-2 text-xs font-semibold text-slate-700">Kembali</a>
+    <a href="{{ route('mahasiswa.consultations.index') }}" class="btn btn-outline">Kembali</a>
 @endsection
 
 @section('content')
-<div class="max-w-2xl rounded-xl border border-slate-200 bg-white p-6 shadow-sm space-y-4 text-sm">
+<div class="max-w-2xl card card-body space-y-4 text-sm">
     <div class="flex items-center justify-between border-b border-slate-100 pb-3">
         <div>
             <p class="font-bold text-slate-900">{{ $consultation->topic }}</p>
@@ -25,8 +25,8 @@
         <p class="mt-1 text-slate-700">{{ $consultation->description }}</p>
     </div>
     @if ($consultation->advisor_notes)
-        <div class="rounded-lg bg-indigo-50 p-3 text-xs text-indigo-900">
-            <strong>Catatan Dosen Wali:</strong> {{ $consultation->advisor_notes }}
+        <div class="rounded-md border border-navy-700/25 bg-navy-50 p-3 text-xs text-ink-700">
+            <strong class="text-ink-900">Catatan Dosen Wali:</strong> {{ $consultation->advisor_notes }}
         </div>
     @endif
 </div>

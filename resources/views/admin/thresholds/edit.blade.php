@@ -8,7 +8,7 @@
 @endsection
 
 @section('content')
-<div class="max-w-2xl rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
+<div class="max-w-2xl card card-body">
     <form method="POST" action="{{ route('admin.thresholds.update', $threshold) }}" class="space-y-4">
         @csrf
         @method('PUT')
@@ -26,8 +26,8 @@
             <x-form-input name="score_weight" type="number" label="Bobot Nilai (%)" :value="$threshold->score_weight" required hint="Total bobot harus = 100%" />
         </div>
         <div class="flex justify-end gap-2 pt-2">
-            <a href="{{ route('admin.thresholds.index') }}" class="rounded-lg border border-slate-300 px-4 py-2 text-xs font-semibold text-slate-700">Batal</a>
-            <button type="submit" class="rounded-lg bg-indigo-700 px-5 py-2 text-xs font-semibold text-white">Perbarui</button>
+            <a href="{{ route('admin.thresholds.index') }}" class="btn btn-outline">Batal</a>
+            <button type="submit" class="btn btn-primary">Perbarui</button>
         </div>
     </form>
 </div>

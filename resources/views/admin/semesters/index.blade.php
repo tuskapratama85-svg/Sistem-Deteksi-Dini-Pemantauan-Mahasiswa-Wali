@@ -7,7 +7,7 @@
         <h1 class="text-xl font-bold text-slate-900">Semester Akademik</h1>
         <p class="text-sm text-slate-500">Kelola periode semester dan tentukan satu semester aktif.</p>
     </div>
-    <a href="{{ route('admin.semesters.create') }}" class="rounded-lg bg-indigo-700 px-4 py-2 text-xs font-semibold text-white hover:bg-indigo-800">+ Tambah Semester</a>
+    <a href="{{ route('admin.semesters.create') }}" class="btn btn-primary">+ Tambah Semester</a>
 @endsection
 
 @section('content')

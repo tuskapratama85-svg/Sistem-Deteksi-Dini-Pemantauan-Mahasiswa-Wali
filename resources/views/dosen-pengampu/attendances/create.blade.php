@@ -14,7 +14,7 @@
     ]);
 @endphp
 
-<div class="max-w-xl rounded-xl border border-slate-200 bg-white p-6 shadow-sm"
+<div class="max-w-xl card card-body"
      x-data="{
         courseId: '{{ old('course_id', $selectedCourseId) }}',
         studentsMap: @js($studentsByCourse),
@@ -59,8 +59,8 @@
         <x-form-input name="notes" label="Catatan (Opsional)" />
 
         <div class="flex justify-end gap-2 pt-2">
-            <a href="{{ route('pengampu.attendances.index') }}" class="rounded-lg border border-slate-300 px-4 py-2 text-xs font-semibold text-slate-700">Batal</a>
-            <button type="submit" class="rounded-lg bg-indigo-700 px-5 py-2 text-xs font-semibold text-white">Simpan Presensi</button>
+            <a href="{{ route('pengampu.attendances.index') }}" class="btn btn-outline">Batal</a>
+            <button type="submit" class="btn btn-primary">Simpan Presensi</button>
         </div>
     </form>
 </div>
